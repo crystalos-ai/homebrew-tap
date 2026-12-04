@@ -10,14 +10,14 @@ export PATH LC_ALL
 unset BASH_ENV ENV CDPATH CURL_HOME CURL_CA_BUNDLE SSL_CERT_FILE SSL_CERT_DIR
 umask 077
 
-readonly VERSION='1.1648.3'
+readonly VERSION='1.2017.1'
 readonly CHANNEL='stable'
-readonly PACKAGE_URL='https://github.com/crystalos-ai/homebrew-tap/releases/download/desktop-stable-1.1648.3/Crystal.pkg'
-readonly PACKAGE_SHA256='f8f8ebdf88dc45e11fe2b9dd4ad0321636ff39ee48977cb0740d49a0a15cf04e'
-readonly PACKAGE_SIZE='67991469'
+readonly PACKAGE_URL='https://github.com/crystalos-ai/homebrew-tap/releases/download/desktop-stable-1.2017.1/Crystal.pkg'
+readonly PACKAGE_SHA256='292652f004a2e22348b0f47bb7c5e18f219239f2c9819261b6b4a11c46fc4f07'
+readonly PACKAGE_SIZE='71367915'
 readonly TEAM_ID='2G38T3TR52'
-readonly APP_SOURCE='c9d7a4e7c636048f4a775849789c2742fd2dca3b'
-readonly APP_GRAPH_SHA256='a09cc3865815f7eac06cb63087fcc3880c3196bdedb698067cb1e17e82d1222f'
+readonly APP_SOURCE='6a694fa2e90822278a9761dc98572dbfb1314648'
+readonly APP_GRAPH_SHA256='5d5480e8a5db663d3411290b568c6ad8281d1ea3f065bc1787e8dbe1fcd22dea'
 
 dry_run=false
 verbose=false
@@ -36,6 +36,9 @@ update_guidance() {
         BEGIN {
             upgrade="crystal-edge: desktop package upgrade is unsupported: "
             idle="crystal-edge: current-user package idle check is unsupported: "
+            removal="crystal-edge: desktop app removal is unsupported: "
+            reasons[removal "reinstall requires a completed verified app-only removal receipt"]="missing"
+            reasons[idle "legacy submission outcome is unconfirmed; no offline idle proof is available"]="unconfirmed"
             reasons[upgrade "another update or unresolved recovery owns this installation"]="pending"
             reasons[upgrade "open Crystal to confirm its installed release or finish the pending update first"]="pending"
             reasons[upgrade "governed activation did not complete; retained recovery state remains"]="pending"
@@ -56,7 +59,9 @@ update_guidance() {
         $0 in reasons { found[reasons[$0]]=1 }
         END {
             print "Crystal package update details:"
-            if (found["pending"]) print "  A previous update needs attention. Open Crystal to finish or inspect it before retrying. Keep retained recovery files."
+            if (found["unconfirmed"]) print "  An earlier Crystal session has an unconfirmed submission that cannot be reconciled automatically. Keep session and update history and recovery files, and contact Crystal support before retrying."
+            else if (found["missing"]) print "  The Crystal app is missing, and this installer cannot verify a retained copy for reinstall. Keep the update history and recovery files and contact Crystal support before retrying."
+            else if (found["pending"]) print "  A previous update needs attention. Open Crystal to finish or inspect it before retrying. Keep retained recovery files."
             else if (found["work"]) print "  Open Crystal and use Reconcile completed work in Settings before trying this package operation again."
             else if (found["running"]) print "  Quit Crystal, including its menu bar app, before trying the same package operation. Managed services will not be stopped."
             else if (found["repair"]) print "  The installed app needs repair. Open the signed setup app for this release and choose Settings > App package > Repair with this setup app."
@@ -125,6 +130,13 @@ os_version=$(/usr/bin/sw_vers -productVersion) || refuse 'Cannot check the macOS
 os_major=${os_version%%.*}
 case "$os_major" in ''|*[!0-9]*) refuse 'Cannot check the macOS version.' ;; esac
 [ "${#os_major}" -le 3 ] && [ "$os_major" -ge 13 ] || refuse 'Crystal Desktop requires macOS 13 or later.'
+# An organization's managed installation owns Crystal on this Mac. Refuse
+# before any account, download or package step; never inspect or change it.
+for managed_path in '/Library/Managed Preferences/com.crystalos.edge.plist' '/Library/Application Support/CrystalOS'; do
+    if [ -e "$managed_path" ] || [ -L "$managed_path" ]; then
+        refuse 'This Mac is managed by your organization. Crystal is installed and updated by your IT team; this installer is for personal Macs. Contact your administrator.'
+    fi
+done
 install_uid=$(/usr/bin/id -u) || refuse 'Cannot verify the installing user.'
 case "$install_uid" in ''|0*|*[!0-9]*) refuse 'Run this installer as your own account, without sudo.' ;; esac
 install_user=$(/usr/bin/id -un) || refuse 'Cannot verify the installing user.'
@@ -301,7 +313,7 @@ if [ "$existing_install" = true ]; then
     if wait "$command_pid"; then command_pid=; else
         command_pid=
         update_guidance "$work_dir/update-error.txt"
-        refuse 'Crystal could not confirm the package update. Open Crystal to inspect its release status before retrying; no rollback or remote cleanup is claimed.'
+        refuse 'Crystal could not confirm the package update. Follow the package update details above before retrying; no rollback or remote cleanup is claimed.'
     fi
     [ "$(/usr/bin/stat -f '%z' "$work_dir/update.json")" -le 65536 ] || refuse 'The update response exceeded its bound. Inspect Crystal before retrying.'
     result_schema=$(/usr/bin/plutil -extract schema_version raw -expect integer -n -o - "$work_dir/update.json") || refuse 'The package update response is incomplete.'
@@ -358,12 +370,14 @@ installed_app_present() {
 installed_app_present || refuse "Apple Installer finished, but a complete Crystal $VERSION app was not found at $destination. Inspect this location before retrying; this installer never removes a partial installation."
 note "Installed Crystal at: $destination"
 note 'Next steps:'
-note '  1. Open Crystal:'
 # Show a copyable command; expand HOME only when the customer runs it.
 # shellcheck disable=SC2016
-note '  open "$HOME/Applications/Crystal.app"'
-note '  2. Sign in to your Crystal account.'
-note '  3. Choose a project.'
-note '  4. Start your first Claude session.'
-note 'Terminal commands are optional in Settings.'
+note '  1. Open Crystal:  open "$HOME/Applications/Crystal.app"'
+note '  2. Sign in with the account your organization uses for CrystalOS.'
+note '     Your organization must be enabled by CrystalOS before your first session.'
+note "     If it isn't yet, Crystal will say so and let you request access."
+note '  3. Choose a project, then start your first Claude session.'
+# shellcheck disable=SC2016
+note 'The `crystal` terminal command is turned on inside Crystal: Settings → Optional terminal commands → Set up terminal.'
+note 'Crystal shows the exact shell changes before making them.'
 # Crystal installer complete

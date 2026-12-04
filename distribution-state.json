@@ -1,17 +1,25 @@
 {
-  "app_source": "c9d7a4e7c636048f4a775849789c2742fd2dca3b",
-  "bundle_sha256": "7081682199bbfa86b9e8eec1d1648f2b01d0d34814b26f0b60209b51d8b1c862",
+  "app_source": "6a694fa2e90822278a9761dc98572dbfb1314648",
+  "bundle_sha256": "c1e4f5e01fd69e070f51ccf8adb7c2605271a94ec301348d74550ae59c229599",
   "channel": "stable",
   "files": {
-    "Casks/crystal-desktop.rb": "744f545c369f27e6c577c159e1ad2d71197a73bc209e0834387fbff47bdaecb6",
-    "README.md": "325364b7d90d41b70f40bff2dfe30b79e56bc011a283e3618b8f72c215d2e0ea",
-    "install.sh": "9de415cadbac3b34c1fcab69021322429252423d61126902c08b05604928acfd"
+    "Casks/crystal-desktop.rb": "0661b8a7e4e2aba15ddeb05b5089f664dd8cae2ac67ff32499c49adef1add0ba",
+    "README.md": "3f79c0e5fc82681952f47ef23476f3685b6805843bcdf2b79ad05322ee236f72",
+    "install.sh": "91ada1590cea60cd6fd63d9996f73e1d391746995ffce2ed01aedaa2a881816f"
   },
-  "package_sha256": "f8f8ebdf88dc45e11fe2b9dd4ad0321636ff39ee48977cb0740d49a0a15cf04e",
-  "package_size": 67991469,
-  "plan_sha256": "b64be1fc2414986ef15d834bde3aa1e90a8244eb41818dd4013948d10019d7d0",
+  "package_sha256": "292652f004a2e22348b0f47bb7c5e18f219239f2c9819261b6b4a11c46fc4f07",
+  "package_size": 71367915,
+  "plan_sha256": "e18e7fdad9009de4a482afbcaaa983a7c13736a656ad480d734fa6ae2eb3b5d7",
   "schema_version": 1,
-  "source_main": "c9d7a4e7c636048f4a775849789c2742fd2dca3b",
-  "tag": "desktop-stable-1.1648.3",
-  "version": "1.1648.3"
+  "source_main": "6a694fa2e90822278a9761dc98572dbfb1314648",
+  "tag": "desktop-stable-1.2017.1",
+  "version": "1.2017.1",
+  "waiver": {
+    "approved_by": "Gauransh Tandon and Mrinoy Banerjee",
+    "authorized_by": "Pranav Tandon",
+    "expires_at_unix": 1796593469,
+    "reason": "Crystal Desktop 1.2017.1 is live on the stable channel and installed apps update to it. Homebrew still serves 1.1648.3, which carries the wrong-organisation sign-in defect. The schema-2 qualification record cannot be produced for this release: no signed predecessor package exists for the A-then-B upgrade checks, because 1.1648.3 was published by hand before the operator tool existed. Evidence gathered instead on 2026-12-04, in Tart VMs on Apple silicon with the checksum check on: fresh install on macOS 13.7 and macOS 15.7; upgrade from 1.1648.3 (launched once) on both; signature, notarization and Team ID 2G38T3TR52 verified; first launch to the signed-out window. Known gap: upgrading a 1.1648.3 install that was never launched stops, reverts to 1.1648.3 and asks the user to open Crystal first. Not covered: signed-in flows, physical hardware, Intel.",
+    "schema_version": 1,
+    "ticket_or_thread": "Vedaya Slack engineering channel, 2026-12-04, as reported by Pranav Tandon"
+  }
 }

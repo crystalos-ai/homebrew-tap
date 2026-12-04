@@ -69,17 +69,38 @@ or incomplete download never starts the installer. To preview changes or see
 detailed output, add `--dry-run` or `--verbose` after `--` on the block's first
 line. Homebrew remains the primary installation path.
 
-Requires macOS 13 or later on native Apple silicon only, and an invitation to
-a provisioned Crystal workspace. Public self-service signup is not offered.
+## Before you start
+
+Crystal works for organizations that CrystalOS has enabled, or with an
+invitation to one. Sign in with the account your organization uses for
+CrystalOS. If your organization is not enabled yet, Crystal says so and lets
+you request access. Public self-service signup is not offered.
+
+Requires macOS 13 or later on native Apple silicon only.
 Intel and Rosetta execution are not supported for this first release; Intel
 qualification remains NOT RUN. A universal payload is not Intel qualification.
+On a Mac managed by your organization, your IT team installs and updates
+Crystal; this personal installer refuses to run there.
+
 The installer checks exact package bytes, Developer ID Installer identity and
 Gatekeeper acceptance, then installs into `~/Applications/Crystal.app` without
 sudo. Installation does not sign in or change shell startup files. Open Crystal
-to connect your workspace; terminal setup and startup at login are explicit
-choices inside the app.
+and sign in; terminal setup and startup at login are explicit choices inside
+the app.
 
-## Upgrade and reinstall
+## The `crystal` command
+
+Turn the `crystal` terminal command on inside Crystal: **Settings → Optional
+terminal commands → Set up terminal**. Crystal shows the exact shell changes
+before making them. Homebrew
+also puts a small `crystal` launcher on your PATH: until setup is done it says
+how to turn the command on, `crystal open` opens the app and
+`crystal --version` prints the installed version. After setup it runs the
+app's own command.
+
+## Maintenance
+
+### Upgrade and reinstall
 
 Finish sessions and use **Settings → App package → Reconcile completed work**
 before quitting Crystal. Then run:
@@ -102,7 +123,16 @@ predecessor and fresh native update authority, preserves rollback and leaves
 normal startup health pending. Unknown history never falls back to Installer
 overwrite.
 
-## Remove registration or the app
+### Another `crystal` command
+
+If Homebrew's `bin` already has another `crystal` (for example the Crystal
+language), the cask installs normally and skips its launcher; that command
+keeps its name. Crystal's own terminal command still works once it is set up
+in the app, because setup puts it first on PATH in new terminals. If you
+install the Crystal language after the cask, current Homebrew replaces the
+launcher link with the language's command and says so.
+
+### Remove registration or the app
 
 `brew uninstall --cask crystal-desktop` removes Homebrew registration only.
 It leaves the app, user state and macOS Installer receipts unchanged and does
@@ -129,7 +159,7 @@ receipts and update history. It does not erase all data, certify remote cleanup
 or stop organization-managed services. Keep the retained app and private
 removal receipt for a governed reinstall.
 
-## Recovery
+### Recovery
 
 If the app is damaged, ownership is unknown or a removal was interrupted,
 stop and inspect the existing recovery state using a fresh signed Crystal

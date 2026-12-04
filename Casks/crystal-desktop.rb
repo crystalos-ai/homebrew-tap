@@ -1,8 +1,8 @@
 cask "crystal-desktop" do
-  version "1.1648.3"
-  sha256 "7081682199bbfa86b9e8eec1d1648f2b01d0d34814b26f0b60209b51d8b1c862"
+  version "1.2017.1"
+  sha256 "c1e4f5e01fd69e070f51ccf8adb7c2605271a94ec301348d74550ae59c229599"
 
-  url "https://github.com/crystalos-ai/homebrew-tap/releases/download/desktop-stable-1.1648.3/Crystal-homebrew.tar.gz"
+  url "https://github.com/crystalos-ai/homebrew-tap/releases/download/desktop-stable-1.2017.1/Crystal-homebrew.tar.gz"
   name "Crystal Desktop"
   desc "Governed coding agent sessions for your projects"
   homepage "https://crystalos.com/"
@@ -14,6 +14,28 @@ cask "crystal-desktop" do
   auto_updates true
   depends_on arch: :arm64
   depends_on macos: :ventura
+
+  # Homebrew skips the launcher when another bin/crystal (such as the Crystal
+  # language formula) is there; its own link from an earlier install is kept.
+  # Both sides are resolved so a symlinked prefix or Caskroom still matches. A
+  # dangling link is judged by where it points: only the cask's own is replaced,
+  # because Homebrew would overwrite any broken link, such as a command on an
+  # unmounted volume.
+  launcher = HOMEBREW_PREFIX/"bin/crystal"
+  own_root = begin
+    caskroom_path.realpath
+  rescue SystemCallError
+    caskroom_path
+  end
+  foreign_launcher = if launcher.exist?
+    !launcher.realpath.to_s.start_with?("#{own_root}/")
+  elsif launcher.symlink?
+    target = File.expand_path(launcher.readlink.to_s, launcher.dirname.to_s)
+    !target.start_with?("#{caskroom_path}/", "#{own_root}/")
+  else
+    false
+  end
+  binary "crystal" unless foreign_launcher
 
   installer script: {
     executable: "install.sh",
@@ -32,17 +54,14 @@ cask "crystal-desktop" do
   }
 
   caveats <<~EOS
-    Crystal installs in ~/Applications/Crystal.app for the current user.
-    Open it, connect your account, then choose a project and start Claude Code.
-    Shell integration and login startup are separate choices inside the app.
-    Quit Crystal before brew upgrade --greedy --cask crystal-desktop.
-    Package upgrades use Crystal's signed release policy and require normal
-    startup afterward to complete health checks. Reinstall reconciles an identical
-    app or uses the verified retained predecessor after app-only removal. It never
-    erases update history or treats damaged bytes as an authorized predecessor.
-    Plain brew uninstall removes Homebrew registration and leaves the app.
-    To remove the app too, finish Settings cleanup, quit Crystal, then use
-    brew uninstall --zap --cask crystal-desktop. This retains the app outside
-    its installation path and preserves sign-in, projects and update history.
+    Crystal installs in ~/Applications/Crystal.app for your user only; no admin password.
+    Open it and sign in with the account your organization uses for CrystalOS.
+    Your organization must be enabled by CrystalOS before your first session.
+    If it isn't yet, Crystal will say so and let you request access.
+    The `crystal` terminal command is turned on inside Crystal:
+    Settings → Optional terminal commands → Set up terminal.
+    If another `crystal` command (such as the Crystal language) is installed, Homebrew skips
+    this launcher; Crystal's own terminal command still works once it is set up in the app.
+    Quit Crystal before `brew upgrade --greedy --cask crystal-desktop`.
   EOS
 end
