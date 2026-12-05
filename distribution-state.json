@@ -1,25 +1,25 @@
 {
-  "app_source": "6a694fa2e90822278a9761dc98572dbfb1314648",
-  "bundle_sha256": "c1e4f5e01fd69e070f51ccf8adb7c2605271a94ec301348d74550ae59c229599",
+  "app_source": "2579d595a04e827ef05e86a57a0be3bd0ceebb37",
+  "bundle_sha256": "64dde8693926007807976f875eea3d84421b3a81df344b29eee1a482730381af",
   "channel": "stable",
   "files": {
-    "Casks/crystal-desktop.rb": "0661b8a7e4e2aba15ddeb05b5089f664dd8cae2ac67ff32499c49adef1add0ba",
+    "Casks/crystal-desktop.rb": "e7907b7da19cc4b65daec36386d84ded1dbd0220c32dc490d8289ef9aad73d41",
     "README.md": "3f79c0e5fc82681952f47ef23476f3685b6805843bcdf2b79ad05322ee236f72",
-    "install.sh": "91ada1590cea60cd6fd63d9996f73e1d391746995ffce2ed01aedaa2a881816f"
+    "install.sh": "f31f894ccca45c7f1fcc40b256e4de379c7edeb86fa292278f601b61c05be64f"
   },
-  "package_sha256": "292652f004a2e22348b0f47bb7c5e18f219239f2c9819261b6b4a11c46fc4f07",
-  "package_size": 71367915,
-  "plan_sha256": "e18e7fdad9009de4a482afbcaaa983a7c13736a656ad480d734fa6ae2eb3b5d7",
+  "package_sha256": "a35d5e5b3465a9c56fec6f34ab93f7fc2e99bc926f289cfd88b79c6ceb1f187d",
+  "package_size": 71373228,
+  "plan_sha256": "4a7ace10d8d22b9d38ceb9947fc47144dc77c4622da9dd27c0a00dd2fff1c8e7",
   "schema_version": 1,
-  "source_main": "6a694fa2e90822278a9761dc98572dbfb1314648",
-  "tag": "desktop-stable-1.2017.1",
-  "version": "1.2017.1",
+  "source_main": "2579d595a04e827ef05e86a57a0be3bd0ceebb37",
+  "tag": "desktop-stable-1.2022.1",
+  "version": "1.2022.1",
   "waiver": {
-    "approved_by": "Gauransh Tandon and Mrinoy Banerjee",
+    "approved_by": "Gauransh Tandon",
     "authorized_by": "Pranav Tandon",
-    "expires_at_unix": 1796593469,
-    "reason": "Crystal Desktop 1.2017.1 is live on the stable channel and installed apps update to it. Homebrew still serves 1.1648.3, which carries the wrong-organisation sign-in defect. The schema-2 qualification record cannot be produced for this release: no signed predecessor package exists for the A-then-B upgrade checks, because 1.1648.3 was published by hand before the operator tool existed. Evidence gathered instead on 2026-12-04, in Tart VMs on Apple silicon with the checksum check on: fresh install on macOS 13.7 and macOS 15.7; upgrade from 1.1648.3 (launched once) on both; signature, notarization and Team ID 2G38T3TR52 verified; first launch to the signed-out window. Known gap: upgrading a 1.1648.3 install that was never launched stops, reverts to 1.1648.3 and asks the user to open Crystal first. Not covered: signed-in flows, physical hardware, Intel.",
+    "expires_at_unix": 1796763600,
+    "reason": "Crystal Desktop 1.2022.1 is a follow-up to 1.2017.1 that carries one fix to the app: the launcher now says plainly when a folder is not a usable GitHub repository, and that no session was created (engine PR 3471). The other commits on main since 1.2017.1 are not app code: the asset-scanner lock file, the baseline-renewal deploy scripts and their test, and a README. Qualification is waived, not supplied: the schema-2 record needs install and upgrade checks on real macOS 13 and macOS 15 Macs and a reviewer other than the change owner, and no such record exists for this release today.",
     "schema_version": 1,
-    "ticket_or_thread": "Vedaya Slack engineering channel, 2026-12-04, as reported by Pranav Tandon"
+    "ticket_or_thread": "Vedaya Slack, 2026-12-05, as reported by Pranav Tandon"
   }
 }

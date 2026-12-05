@@ -1,8 +1,8 @@
 cask "crystal-desktop" do
-  version "1.2017.1"
-  sha256 "c1e4f5e01fd69e070f51ccf8adb7c2605271a94ec301348d74550ae59c229599"
+  version "1.2022.1"
+  sha256 "64dde8693926007807976f875eea3d84421b3a81df344b29eee1a482730381af"
 
-  url "https://github.com/crystalos-ai/homebrew-tap/releases/download/desktop-stable-1.2017.1/Crystal-homebrew.tar.gz"
+  url "https://github.com/crystalos-ai/homebrew-tap/releases/download/desktop-stable-1.2022.1/Crystal-homebrew.tar.gz"
   name "Crystal Desktop"
   desc "Governed coding agent sessions for your projects"
   homepage "https://crystalos.com/"

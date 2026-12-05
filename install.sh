@@ -10,14 +10,14 @@ export PATH LC_ALL
 unset BASH_ENV ENV CDPATH CURL_HOME CURL_CA_BUNDLE SSL_CERT_FILE SSL_CERT_DIR
 umask 077
 
-readonly VERSION='1.2017.1'
+readonly VERSION='1.2022.1'
 readonly CHANNEL='stable'
-readonly PACKAGE_URL='https://github.com/crystalos-ai/homebrew-tap/releases/download/desktop-stable-1.2017.1/Crystal.pkg'
-readonly PACKAGE_SHA256='292652f004a2e22348b0f47bb7c5e18f219239f2c9819261b6b4a11c46fc4f07'
-readonly PACKAGE_SIZE='71367915'
+readonly PACKAGE_URL='https://github.com/crystalos-ai/homebrew-tap/releases/download/desktop-stable-1.2022.1/Crystal.pkg'
+readonly PACKAGE_SHA256='a35d5e5b3465a9c56fec6f34ab93f7fc2e99bc926f289cfd88b79c6ceb1f187d'
+readonly PACKAGE_SIZE='71373228'
 readonly TEAM_ID='2G38T3TR52'
-readonly APP_SOURCE='6a694fa2e90822278a9761dc98572dbfb1314648'
-readonly APP_GRAPH_SHA256='5d5480e8a5db663d3411290b568c6ad8281d1ea3f065bc1787e8dbe1fcd22dea'
+readonly APP_SOURCE='2579d595a04e827ef05e86a57a0be3bd0ceebb37'
+readonly APP_GRAPH_SHA256='8830203061c64137a77b25b8898a8e04aa4d18810dd539d533e027702ae8375e'
 
 dry_run=false
 verbose=false
